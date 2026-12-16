@@ -1,0 +1,63 @@
+{
+  "name": "dsh-liquid-glass",
+  "version": "1.0.0",
+  "description": "Two switchable liquid-glass themes for the DeepSeek Harness web interface: Ice and Warm Charcoal.",
+  "type": "module",
+  "author": "LebedkaX",
+  "license": "MIT",
+  "homepage": "https://github.com/LebedkaX/dsh-liquid-glass#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LebedkaX/dsh-liquid-glass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LebedkaX/dsh-liquid-glass/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "theme.css",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check index.js && node --check client.js"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "theme",
+    "skin",
+    "liquid-glass",
+    "glassmorphism",
+    "ice",
+    "warm-charcoal"
+  ]
+}

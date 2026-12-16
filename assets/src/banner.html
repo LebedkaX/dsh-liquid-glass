@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 800px; overflow: hidden; }
+  body { background: #0b0c11; color: #f4f7fb; font-family: "Segoe UI", sans-serif; }
+  .stage { position: relative; width: 1600px; height: 800px; overflow: hidden;
+    background:
+      radial-gradient(760px 620px at 8% 4%, rgba(44, 105, 214, .58), transparent 66%),
+      radial-gradient(640px 520px at 36% 96%, rgba(97, 70, 205, .34), transparent 70%),
+      radial-gradient(760px 640px at 97% 96%, rgba(190, 102, 57, .5), transparent 68%),
+      radial-gradient(520px 420px at 78% 0%, rgba(44, 84, 128, .28), transparent 70%),
+      #0b0c11;
+  }
+  .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, transparent 0 46%, rgba(255,255,255,.035) 46% 61%, transparent 61% 100%);
+    mix-blend-mode: screen;
+  }
+  .grain { position: absolute; inset: 0; opacity: .16; pointer-events: none; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  .content { position: absolute; left: 96px; top: 104px; width: 760px; z-index: 5; }
+  .brandline { display: flex; align-items: center; gap: 16px; margin-bottom: 58px; }
+  .brandline svg { width: 46px; height: 46px; filter: drop-shadow(0 6px 16px rgba(100,160,255,.45)); }
+  .brandline span { font-size: 18px; letter-spacing: .22em; font-weight: 600; color: rgba(232, 241, 255, .72); }
+  .brandline span b { color: rgba(255, 200, 170, .85); font-weight: 600; }
+  h1 { margin: 0; font-size: 158px; line-height: .87; letter-spacing: -.055em; font-weight: 600; }
+  h1 .thin { display: block; font-weight: 300; color: #eef5ff; }
+  h1 .glass { display: block; background: linear-gradient(100deg, #cfe7ff 0%, #9bbcff 34%, #c8b8ff 58%, #ffc4a4 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 14px; }
+  .tagline { margin: 34px 0 40px; font-size: 27px; line-height: 1.35; font-weight: 300; color: rgba(231, 239, 255, .78); letter-spacing: -.005em; }
+  .pills { display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill { display: flex; align-items: center; gap: 12px; padding: 13px 21px 13px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.13);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 12px 28px rgba(0,0,0,.18);
+    backdrop-filter: blur(14px); }
+  .pill .dot { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+  .pill .dot.ice { background: linear-gradient(135deg, #c4e8ff, #6e9dff 52%, #8b6cf0); box-shadow: 0 0 18px rgba(110,157,255,.45); }
+  .pill .dot.warm { background: linear-gradient(135deg, #ffd9c2, #e39466 52%, #9d5137); box-shadow: 0 0 18px rgba(227,148,102,.4); }
+  .pill b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .pill em { font-style: normal; font-size: 18px; color: rgba(229, 236, 249, .55); }
+  .art { position: absolute; inset: 0; z-index: 4; }
+  .card { position: absolute; border-radius: 36px; overflow: hidden; padding: 30px;
+    box-shadow: 0 46px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.13);
+  }
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(140deg, rgba(255,255,255,.18), transparent 32%, transparent 68%, rgba(255,255,255,.06)); }
+  .card .orb { position: absolute; border-radius: 50%; filter: blur(6px); }
+  .card-ice { width: 470px; height: 296px; right: 112px; top: 86px; transform: rotate(-7deg);
+    background: linear-gradient(128deg, #0a1836 0%, #15356e 34%, #3a4db8 67%, #7050c9 100%); }
+  .card-ice .orb.a { width: 260px; height: 260px; right: -60px; top: -100px; background: radial-gradient(circle, rgba(168,204,255,.62), transparent 68%); }
+  .card-ice .orb.b { width: 220px; height: 220px; left: -70px; bottom: -120px; background: radial-gradient(circle, rgba(112,87,224,.55), transparent 70%); }
+  .card-warm { width: 506px; height: 304px; right: 74px; top: 418px; transform: rotate(4deg);
+    background: linear-gradient(136deg, #171412 0%, #2a211d 40%, #3b2920 72%, #6e3f2c 100%); }
+  .card-warm .orb.a { width: 290px; height: 290px; right: -90px; top: -130px; background: radial-gradient(circle, rgba(232,155,116,.42), transparent 68%); }
+  .card-warm .orb.b { width: 240px; height: 240px; left: -90px; bottom: -130px; background: radial-gradient(circle, rgba(120,84,62,.4), transparent 70%); }
+  .glyph { position: relative; z-index: 2; font-size: 92px; line-height: 1; font-weight: 300; letter-spacing: -.06em; color: rgba(255,255,255,.94); text-shadow: 0 10px 32px rgba(0,0,0,.3); }
+  .glass-label { position: absolute; left: 28px; bottom: 28px; z-index: 2; padding: 11px 20px; border-radius: 14px;
+    background: rgba(10, 16, 28, .36); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(16px);
+    font-size: 20px; letter-spacing: -.01em; color: rgba(255,255,255,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .card-warm .glass-label { background: rgba(22, 15, 12, .36); }
+  .card-meta { position: absolute; right: 30px; bottom: 28px; z-index: 2; text-align: right; }
+  .card-meta strong { display: block; font-size: 27px; font-weight: 600; letter-spacing: -.02em; }
+  .card-meta span { display: block; margin-top: 3px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .footer { position: absolute; left: 96px; bottom: 58px; z-index: 6; font-family: Consolas, monospace; font-size: 18px; letter-spacing: .02em; color: rgba(222,232,250,.42); }
+  .footer i { font-style: normal; color: rgba(255,190,150,.55); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grain"></div>
+  <div class="content">
+    <div class="brandline">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="drip" x1="9" y1="5" x2="27" y2="31" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#d3efff"/><stop offset=".48" stop-color="#7eacff"/><stop offset="1" stop-color="#a486f7"/>
+          </linearGradient>
+          <linearGradient id="gleam" x1="12" y1="9" x2="22" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".55" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 4.7c4.8 0 10 3.7 10 10.3 0 4.5-2.6 8.7-6.5 12-1.6 1.3-3.7 1.3-5.3 0-3.8-3.3-6.2-7.5-6.2-12 0-6.6 3.4-10.3 8-10.3Z" fill="url(#drip)" fill-opacity=".96"/>
+        <path d="M18 7.3c3.1 0 6.1 2.5 6.1 6.9 0 3.1-1.7 6.1-4.2 8.4-1 .9-2.5.9-3.5 0-2.5-2.3-4.2-5.3-4.2-8.4 0-4.4 2.4-6.9 5.8-6.9Z" fill="url(#gleam)"/>
+        <path d="M18 4.7c4.8 0 10 3.7 10 10.3 0 4.5-2.6 8.7-6.5 12-1.6 1.3-3.7 1.3-5.3 0-3.8-3.3-6.2-7.5-6.2-12 0-6.6 3.4-10.3 8-10.3Z" fill="none" stroke="#eef9ff" stroke-opacity=".82" stroke-width="1.1"/>
+        <circle cx="23.4" cy="25.3" r="1.9" fill="#c3edff" fill-opacity=".7"/>
+      </svg>
+      <span>DEEPSEEK HARNESS <b>·</b> THEME</span>
+    </div>
+    <h1><span class="thin">Liquid</span><span class="glass">Glass</span></h1>
+    <p class="tagline">Two calm glass palettes for your workspace.</p>
+    <div class="pills">
+      <div class="pill"><span class="dot ice"></span><b>Ice</b><em>Cool blue glass</em></div>
+      <div class="pill"><span class="dot warm"></span><b>Warm Charcoal</b><em>Terracotta warmth</em></div>
+    </div>
+  </div>
+  <div class="art">
+    <div class="card card-ice">
+      <span class="orb a"></span><span class="orb b"></span>
+      <div class="glyph">Aa</div>
+      <div class="glass-label">Liquid Glass</div>
+      <div class="card-meta"><strong>Ice</strong><span>Original</span></div>
+    </div>
+    <div class="card card-warm">
+      <span class="orb a"></span><span class="orb b"></span>
+      <div class="glyph">Aa</div>
+      <div class="glass-label">Liquid Glass</div>
+      <div class="card-meta"><strong>Warm Charcoal</strong><span>Terracotta</span></div>
+    </div>
+  </div>
+  <div class="footer">dsh-liquid-glass <i>·</i> github.com/LebedkaX/dsh-liquid-glass</div>
+</div>
+</body>
+</html>
