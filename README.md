@@ -56,7 +56,7 @@ dsh plugin add github:LebedkaX/dsh-liquid-glass
 ```
 
 Or open **Plugins → Add plugin**, choose this repository's directory, and keep
-**Liquid Glass** enabled. It is also listed in the community
+**Liquid Glass** enabled. It is submitted to the community
 [dsh plugin catalog](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 under **Themes**.
 
