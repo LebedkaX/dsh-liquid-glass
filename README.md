@@ -67,10 +67,10 @@ disable the bundle under **Plugins**. The palette preference lives in
 
 ## Compatibility
 
-Built and tested on DeepSeek Harness `0.3.0-rc.2` (`^0.3.0-rc.2`). The theme
-targets the DOM of that release and uses host theme tokens where possible.
-Because it styles host UI internals, a future DSH release may need small
-selector updates.
+Built and tested on DeepSeek Harness `0.4.0-rc.1` (`^0.4.0-rc.1`), and still
+accepts the previous `^0.3.0-rc.2` line. The theme targets the host DOM and
+uses host theme tokens where possible. Because it styles host UI internals, a
+future DSH release may need small selector updates.
 
 There are no runtime dependencies and no build step is needed to use the
 plugin: the built client bundle is committed.
